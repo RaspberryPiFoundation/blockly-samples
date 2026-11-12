@@ -41,13 +41,17 @@ class CommentCodeGenerator extends javascript.JavascriptGenerator {
     if (block && !block.isEnabled()) {
       // super's blockToCode will return early if the block is disabled,
       // so we temporarily enable the block to get the code
-      const disabledReasons = block.getDisabledReasons();
+      const disabledReasons = [...block.getDisabledReasons()];
       for (const reason of disabledReasons) {
         block.setDisabledReason(false, reason);
       }
+
       let code = super.blockToCode(block, thisOnly);
-      // Assumes block was disabled by user
-      block.setDisabledReason(true, 'DISABLED_BY_USER');
+
+      // Restore the disabled reasons
+      for (const reason of disabledReasons) {
+        block.setDisabledReason(true, reason);
+      }
 
       // blockToCode can return a string or an array
       if (typeof code === 'string') {
