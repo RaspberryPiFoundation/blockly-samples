@@ -23,6 +23,7 @@ to include and extend the [Blockly](http://github.com/google/blockly) library.
 - [`single-direction-scroll-demo`](single-direction-scroll-demo/): A demo of configuring single-direction scrollbars.
 - [`toolbox-demo`](toolbox-demo/): A demo of a complex category structure for the toolbox.
 - [`turtle-field-demo`](turtle-field-demo/): A demo of creating custom block fields.
+- [`comment-disabled-demo`](comment-disabled-demo/): A demo of generating commented code from disabled blocks.
 
 ### Real-time Collaboration
 
