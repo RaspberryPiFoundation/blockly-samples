@@ -39,6 +39,14 @@ class CommentCodeGenerator extends javascript.JavascriptGenerator {
    */
   blockToCode(block, thisOnly) {
     if (block && !block.isEnabled()) {
+
+      // Value blocks that are connected to a parent should not be commented out 
+      // so as to not generate invalid code
+      if(block.outputConnection && block.getParent()) {
+        console.log('here');
+        return super.blockToCode(block, thisOnly);
+      }
+
       // super's blockToCode will return early if the block is disabled,
       // so we temporarily enable the block to get the code
       const disabledReasons = [...block.getDisabledReasons()];
@@ -46,16 +54,17 @@ class CommentCodeGenerator extends javascript.JavascriptGenerator {
         block.setDisabledReason(false, reason);
       }
 
-      let code = super.blockToCode(block, thisOnly);
+      let code = super.blockToCode(block, true);
 
       // Restore the disabled reasons
       for (const reason of disabledReasons) {
         block.setDisabledReason(true, reason);
       }
 
-      // blockToCode can return a string or an array
+      // blockToCode returns a string for statements, array for values
       if (typeof code === 'string') {
         code = super.prefixLines(code, '// ');
+        if (!thisOnly) code += this.blockToCode(block.getNextBlock(), false);
       } else {
         code[0] = super.prefixLines(code[0], '// ');
       }
@@ -92,6 +101,20 @@ function init() {
       outputDiv.innerText = code;
     }
   });
+
+  ws.addChangeListener((event) => {
+    if (event.type === Blockly.Events.BLOCK_CHANGE) {
+      const block = ws.getBlockById(event.blockId);
+      if (block) setDisabledWarningText(block);
+    }
+  });
+}
+
+function setDisabledWarningText(block) {
+  if(block.outputConnection && block.getParent()) {
+    block.setWarningText('Disabled value blocks connected to parent blocks will not generate code.');
+  }
+  else block.setWarningText(null);
 }
 
 /** Create and register a context menu item for disabling blocks. */
