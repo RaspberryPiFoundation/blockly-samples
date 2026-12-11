@@ -6,6 +6,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:400,300,300italic,400italic,500,500italic,700,700italic" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
   <link rel="stylesheet" href="https://blocklycodelabs.dev/styles/main.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/github-markdown-css@5.8.1/github-markdown-light.min.css"/>
   <link rel="stylesheet" href="/blockly-samples/css/custom.css"/>
   <!-- END INJECTED HEADER -->
     <title>@blockly/field-colour Demo</title>
@@ -24,9 +25,9 @@
       <div class="title">@blockly/field-colour Demo</div>
       <div class="subtitle">A Blockly colour field.</div>
     </div>
-    13.2.0
+    13.5.1
 
-    <a href="https://github.com/raspberrypifoundation/blockly-samples/blob/main/plugins/field-colour" class="button" target="_blank">View code</a>
+    <a href="https://github.com/raspberrypifoundation/blockly/tree/main/packages/plugins/field-colour" class="button" target="_blank">View code</a>
     <a href="https://www.npmjs.com/package/@blockly/field-colour" class="button" target="_blank">View on npm</a>
   </nav>
   <!-- END NAV BAR -->
@@ -49,8 +50,9 @@
   <!-- END PAGE TABS -->
       
     <article class="article-container site-width">
-      <div class="article">
-      <h1 id="blocklyfield-colour-built-on-blocklyhttpstinyurlcombuilt-on-blocklyhttpsgithubcomgoogleblockly">@blockly/field-colour <a href="https://github.com/google/blockly"><img src="https://tinyurl.com/built-on-blockly" alt="Built on Blockly" /></a></h1>
+      <div class="article markdown-body">
+      <h1 id="blocklyfield-colour">@blockly/field-colour</h1>
+<h2 id="img-srchttpsgithubcomraspberrypifoundationblocklyrawmainpackagesdocsstaticimageslogosbuilt-with-blockly-badge-whitesvg-altbuilt-with-blockly-width119httpsgithubcomraspberrypifoundationblockly"><a href="https://github.com/RaspberryPiFoundation/blockly"><img src="https://github.com/RaspberryPiFoundation/blockly/raw/main/packages/docs/static/images/logos/built-with-blockly-badge-white.svg" alt="Built with Blockly" width="119"></a></h2>
 <p>A <a href="https://www.npmjs.com/package/blockly">Blockly</a> field and blocks for
 choosing and combining colours.</p>
 <h2 id="installation">Installation</h2>
@@ -70,11 +72,11 @@ automatically be installed.</p>
 <code>value</code> is a string with the format <code>#rrggbb</code>, while its <code>text</code> may be a string
 with the format <code>#rgb</code> if possible.</p>
 <h4 id="colour-field">Colour field</h4>
-<p><img src="https://github.com/RaspberryPiFoundation/blockly-samples/raw/master/plugins/field-colour/readme-media/on_block.png" alt="" /></p>
+<p><img src="https://github.com/RaspberryPiFoundation/blockly/raw/main/packages/plugins/field-colour/readme-media/on_block.png" alt="" /></p>
 <h4 id="colour-field-with-editor-open">Colour field with editor open</h4>
-<p><img src="https://github.com/RaspberryPiFoundation/blockly-samples/raw/master/plugins/field-colour/readme-media/with_editor.png" alt="" /></p>
+<p><img src="https://github.com/RaspberryPiFoundation/blockly/raw/main/packages/plugins/field-colour/readme-media/with_editor.png" alt="" /></p>
 <h4 id="colour-field-on-collapsed-block">Colour field on collapsed block</h4>
-<p><img src="https://github.com/RaspberryPiFoundation/blockly-samples/raw/master/plugins/field-colour/readme-media/collapsed.png" alt="" /></p>
+<p><img src="https://github.com/RaspberryPiFoundation/blockly/raw/main/packages/plugins/field-colour/readme-media/collapsed.png" alt="" /></p>
 <h3 id="creation">Creation</h3>
 <h4 id="javascript">JavaScript</h4>
 <pre><code class="js language-js">import * as Blockly from 'blockly';
@@ -196,7 +198,7 @@ colours will be their <code>#rrggbb</code> value.</p>
   field.setColumns(3);
 });</code></pre>
 <p>This is done using a JSON
-<a href="https://developers.google.com/blockly/guides/create-custom-blocks/define/extensions">extension</a>.</p>
+<a href="https://docs.blockly.com/guides/create-custom-blocks/define/extensions/">extension</a>.</p>
 <h4 id="javascript-1">JavaScript</h4>
 <pre><code class="js language-js">Blockly.Blocks['example_colour'] = {
   init: function () {
@@ -209,9 +211,9 @@ colours will be their <code>#rrggbb</code> value.</p>
     this.appendDummyInput().appendField('colour:').appendField(field, 'COLOUR');
   },
 };</code></pre>
-<p><img src="https://github.com/RaspberryPiFoundation/blockly-samples/raw/master/plugins/field-colour/readme-media/customized.png" alt="Customized colour field editor" /></p>
+<p><img src="https://github.com/RaspberryPiFoundation/blockly/raw/main/packages/plugins/field-colour/readme-media/customized.png" alt="Customized colour field editor" /></p>
 <h4 id="creating-a-colour-validator">Creating a colour validator</h4>
-<p>Note: For information on validators in general see <a href="https://developers.google.com/blockly/guides/create-custom-blocks/fields/validators">Validators</a>.</p>
+<p>Note: For information on validators in general see <a href="https://docs.blockly.com/guides/create-custom-blocks/fields/validators/">Validators</a>.</p>
 <p>A colour field's value is a <code>#rrggbb</code> format string, so any validators must
 accept a <code>#rrggbb</code> format string, and return a <code>#rrggbb</code> format string, <code>null</code>,
 or <code>undefined</code>.</p>
@@ -222,7 +224,7 @@ the colour of the field.</p>
   return newValue;
 }</code></pre>
 <h4 id="block-changing-colour-based-on-its-colour-field">Block changing colour based on its colour field</h4>
-<p><img src="https://github.com/RaspberryPiFoundation/blockly-samples/raw/master/plugins/field-colour/readme-media/validator.gif" alt="" /></p>
+<p><img src="https://github.com/RaspberryPiFoundation/blockly/raw/main/packages/plugins/field-colour/readme-media/validator.gif" alt="" /></p>
 <h3 id="blocks">Blocks</h3>
 <p>This package also provides four blocks related to the colour field. Each block
 has generators in JavaScript, Python, PHP, Lua, and Dart.</p>
@@ -267,7 +269,7 @@ colourBlend.installBlock({
 <p>The blocks in this package contain text that can be localized into multiple
 languages. As of August 2024, the relevant messages are included in the core
 Blockly language files. For information on Blockly's approach to localization,
-see <a href="https://developers.google.com/blockly/guides/configure/web/translations">Localization</a>
+see <a href="https://docs.blockly.com/guides/configure/translations/">Localization</a>
 in the developer's guide.</p>
 <p>If your blocks show <code>%{BKY_COLOUR_BLEND_TITLE}</code> or similar text instead
 of the expected text, make sure that you either:</p>
@@ -275,7 +277,7 @@ of the expected text, make sure that you either:</p>
 <li>Import the default Blockly modules, which includes the English langfiles, or</li>
 <li>Explicitly import a language and call <code>setLocale</code> before using these blocks.</li>
 </ul>
-<p>For more information, see <a href="https://developers.google.com/blockly/guides/configure/web/translations#load-blockly">Load a Blockly localization
+<p>For more information, see <a href="https://docs.blockly.com/guides/configure/translations/#load-blockly">Load a Blockly localization
 table</a>.</p>
 <h3 id="api-reference">API Reference</h3>
 <ul>

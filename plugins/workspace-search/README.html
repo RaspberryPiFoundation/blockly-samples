@@ -6,6 +6,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:400,300,300italic,400italic,500,500italic,700,700italic" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
   <link rel="stylesheet" href="https://blocklycodelabs.dev/styles/main.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/github-markdown-css@5.8.1/github-markdown-light.min.css"/>
   <link rel="stylesheet" href="/blockly-samples/css/custom.css"/>
   <!-- END INJECTED HEADER -->
     <title>@blockly/plugin-workspace-search Demo</title>
@@ -24,9 +25,9 @@
       <div class="title">@blockly/plugin-workspace-search Demo</div>
       <div class="subtitle">A Blockly plugin that adds workspace search support.</div>
     </div>
-    13.2.0
+    13.5.1
 
-    <a href="https://github.com/raspberrypifoundation/blockly-samples/blob/main/plugins/workspace-search" class="button" target="_blank">View code</a>
+    <a href="https://github.com/raspberrypifoundation/blockly/tree/main/packages/plugins/workspace-search" class="button" target="_blank">View code</a>
     <a href="https://www.npmjs.com/package/@blockly/plugin-workspace-search" class="button" target="_blank">View on npm</a>
   </nav>
   <!-- END NAV BAR -->
@@ -49,8 +50,9 @@
   <!-- END PAGE TABS -->
       
     <article class="article-container site-width">
-      <div class="article">
-      <h1 id="blocklyplugin-workspace-search-built-on-blocklyhttpstinyurlcombuilt-on-blocklyhttpsgithubcomgoogleblockly">@blockly/plugin-workspace-search <a href="https://github.com/google/blockly"><img src="https://tinyurl.com/built-on-blockly" alt="Built on Blockly" /></a></h1>
+      <div class="article markdown-body">
+      <h1 id="blocklyplugin-workspace-search">@blockly/plugin-workspace-search</h1>
+<h2 id="img-srchttpsgithubcomraspberrypifoundationblocklyrawmainpackagesdocsstaticimageslogosbuilt-with-blockly-badge-whitesvg-altbuilt-with-blockly-width119httpsgithubcomraspberrypifoundationblockly"><a href="https://github.com/RaspberryPiFoundation/blockly"><img src="https://github.com/RaspberryPiFoundation/blockly/raw/main/packages/docs/static/images/logos/built-with-blockly-badge-white.svg" alt="Built with Blockly" width="119"></a></h2>
 <p>A <a href="https://www.npmjs.com/package/blockly">Blockly</a> plugin that adds workspace search support.</p>
 <h2 id="installation">Installation</h2>
 <pre><code>npm install @blockly/plugin-workspace-search --save</code></pre>
@@ -65,7 +67,7 @@ const workspaceSearch = new WorkspaceSearch(workspace);
 workspaceSearch.init();</code></pre>
 <h3 id="script-tag">Script Tag</h3>
 <pre><code class="js language-js">&lt;script src="./node_modules/@blockly/plugin-workspace-search/dist/index.js"&gt;&lt;/script&gt;</code></pre>
-<p>To open workspace search use either command + f or control + f. To close the search bar hit escape or the 'x' in the top right corner.</p>
+<p>To open workspace search use either command + f or control + f. To close the search bar, press Escape or click the 'x' in the top right corner. Escape focuses the current matching block, or the workspace if there is no match.</p>
 <h2 id="api">API</h2>
 <ul>
 <li><code>init</code>: Initializes the workspace search bar.</li>
@@ -77,7 +79,7 @@ workspaceSearch.init();</code></pre>
 <li><code>setSearchPlaceholder</code>: Sets the placeholder text for the search bar text input.</li>
 <li><code>addActionBtn</code>: Add a button to the action div. This must be called after the init function has been called.</li>
 <li><code>clearBlocks</code>: Clears the selection group and current block.</li>
-<li><code>searchAndHighlight</code>: Searches the workspace for the current search term and highlights matching blocks.</li>
+<li><code>searchAndHighlight</code>: Searches the workspace for the current search term, highlights matching blocks, and greys non-matching blocks.</li>
 </ul>
 <h2 id="styling">Styling</h2>
 <p>The generated search bar looks like:</p>
@@ -111,8 +113,9 @@ workspaceSearch.init();</code></pre>
 <li><code>blockly-ws-search-content</code>: Applies to the search content.</li>
 <li><code>blockly-ws-search-input</code>: Applies to the input wrapper. (Default: <code>border: none;</code>)</li>
 <li><code>blockly-ws-search-actions</code>: Applies to the action div.</li>
-<li><code>blockly-ws-search-current</code>: Highlights the provided block as the "current selection". (Default: <code>fill: grey;</code>)</li>
-<li><code>blockly-ws-search-highlight</code>: Adds highlight to the provided blocks. (Default: <code>fill: black;</code>)</li>
+<li><code>blockly-ws-search-current</code>: Highlights the provided block as the "current selection". (Default: <code>filter: saturate(3) drop-shadow(0 0 8px var(--blockly-active-node-color));</code>)</li>
+<li><code>blockly-ws-search-highlight</code>: Optionally adds highlight to the provided blocks. (Default: none.)</li>
+<li><code>blockly-ws-search-greyed</code>: Applied to each non-matching block's <code>.blocklyPath</code>. (Default: <code>fill: lightgrey; stroke: dimgrey;</code>)</li>
 </ul>
 <h2 id="license">License</h2>
 <p>Apache 2.0</p>

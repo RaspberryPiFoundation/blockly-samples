@@ -6,6 +6,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:400,300,300italic,400italic,500,500italic,700,700italic" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
   <link rel="stylesheet" href="https://blocklycodelabs.dev/styles/main.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/github-markdown-css@5.8.1/github-markdown-light.min.css"/>
   <link rel="stylesheet" href="/blockly-samples/css/custom.css"/>
   <!-- END INJECTED HEADER -->
     <title>@blockly/field-angle Demo</title>
@@ -24,9 +25,9 @@
       <div class="title">@blockly/field-angle Demo</div>
       <div class="subtitle">A Blockly angle field.</div>
     </div>
-    13.2.0
+    13.5.1
 
-    <a href="https://github.com/raspberrypifoundation/blockly-samples/blob/main/plugins/field-angle" class="button" target="_blank">View code</a>
+    <a href="https://github.com/raspberrypifoundation/blockly/tree/main/packages/plugins/field-angle" class="button" target="_blank">View code</a>
     <a href="https://www.npmjs.com/package/@blockly/field-angle" class="button" target="_blank">View on npm</a>
   </nav>
   <!-- END NAV BAR -->
@@ -49,8 +50,9 @@
   <!-- END PAGE TABS -->
       
     <article class="article-container site-width">
-      <div class="article">
-      <h1 id="blocklyfield-angle-built-on-blocklyhttpstinyurlcombuilt-on-blocklyhttpsgithubcomgoogleblockly">@blockly/field-angle <a href="https://github.com/google/blockly"><img src="https://tinyurl.com/built-on-blockly" alt="Built on Blockly" /></a></h1>
+      <div class="article markdown-body">
+      <h1 id="blocklyfield-angle">@blockly/field-angle</h1>
+<h2 id="img-srchttpsgithubcomraspberrypifoundationblocklyrawmainpackagesdocsstaticimageslogosbuilt-with-blockly-badge-whitesvg-altbuilt-with-blockly-width119httpsgithubcomraspberrypifoundationblockly"><a href="https://github.com/RaspberryPiFoundation/blockly"><img src="https://github.com/RaspberryPiFoundation/blockly/raw/main/packages/docs/static/images/logos/built-with-blockly-badge-white.svg" alt="Built with Blockly" width="119"></a></h2>
 <p>A <a href="https://www.npmjs.com/package/blockly">Blockly</a> angle field.</p>
 <h2 id="installation">Installation</h2>
 <h3 id="yarn">Yarn</h3>
@@ -64,42 +66,42 @@
 registered under the same name, this field will overwrite it.</p>
 <h3 id="parameters">Parameters</h3>
 <p>This field accepts up to 9 parameters, in addition to the 4 accepted by the
-<a href="https://developers.google.com/blockly/guides/create-custom-blocks/fields/built-in-fields/number#creation">number field</a>:</p>
+<a href="https://docs.blockly.com/guides/create-custom-blocks/fields/built-in-fields/number/#creation">number field</a>:</p>
 <ul>
-<li>"value" to specify the default value of the angle field. Defaults to 0.</li>
-<li>"mode" to specify the basic setup of the angle field. Either Mode.COMPASS
-or Mode.PROTRACTOR. COMPASS specifies "clockwise" should be "true", and the
-"offset" should be "90". PROTRACTOR specifies that "clockwise" should be
-"false" and the "offset" should be 0. These settings can be overridden by
-the following options. Defaults to PROTRACTOR.</li>
-<li>"clockwise" to specify whether the value of the angle field should increase
+<li><code>value</code> to specify the default value of the angle field. Defaults to 0.</li>
+<li><code>mode</code> to specify the basic setup of the angle field. Either <code>Mode.COMPASS</code>
+or <code>Mode.PROTRACTOR</code>. <code>Mode.COMPASS</code> specifies <code>clockwise</code> should be <code>true</code>, and the
+<code>offset</code> should be 90. <code>Mode.PROTRACTOR</code> specifies that <code>clockwise: false</code> should be
+<code>false</code> and the <code>offset</code> should be 0. These settings can be overridden by
+the following options. Defaults to <code>Mode.PROTRACTOR</code>.</li>
+<li><code>clockwise</code> to specify whether the value of the angle field should increase
 in the clockwise direction (if true) or in the counter-clockwise direction
 (if false). Defaults to false.</li>
-<li>"offset" to specify where the minimum/maximum displayed value of the angle
-field should be. The offset is in degree units that consider the circle to
-be 360 degrees. A 0 offset (or multiple of 360) specifies the right side of
+<li><code>offset</code> to specify where the minimum/maximum displayed value of the angle
+field should be. The <code>offset</code> is in degree units that consider the circle to
+be 360 degrees. A 0 <code>offset</code> (or multiple of 360) specifies the right side of
 the circle as the minimum/maximum value. More positive values rotate
 clockwise and more negative values rotate counter clockwise (regardless of
-the "clockwise" setting). Defaults to 0.</li>
-<li>"displayMin" to specify the minimum displayed value of the angle field. The
+the <code>clockwise</code> setting). Defaults to 0.</li>
+<li><code>displayMin</code> to specify the minimum displayed value of the angle field. The
 minimum displayed value may not actually be a selectable value. For example,
-you may have a full 0-360 degree circle ("displayMin" of 0), but only be
+you may have a full 0-360 degree circle (<code>displayMin</code> of 0), but only be
 able to select angle values from 90-270. Defaults to 0.</li>
-<li>"displayMax" to specify the maximum displayed value of the angle field. The
+<li><code>displayMax</code> to specify the maximum displayed value of the angle field. The
 maximum displayed value may not actually be a selectable value. For example,
-you may have a full 0-360 degree circle ("displayMax" of 360), but only be
+you may have a full 0-360 degree circle (<code>displayMax</code> of 360), but only be
 able to select angle values from 90-270. Defaults to 360.</li>
-<li>"minorTick" to specify the distance between small tick marks on the angle
-picker. The minorTick is in units from your displayMin-displayMax. The ticks
-start at your "min" rounded up to a multiple of your "minorTick". The
-ticks end at you "max" rounded down to a multiple of your "minorTick".
+<li><code>minorTick</code> to specify the distance between small tick marks on the angle
+picker. The <code>minorTick</code> is in units from your <code>displayMin</code>-<code>displayMax</code>. The ticks
+start at your <code>displayMin</code> rounded up to a multiple of your <code>minorTick</code>. The
+ticks end at you <code>max</code> rounded down to a multiple of your <code>minorTick</code>.
 Defaults to 15.</li>
-<li>"majorTick" to specify the distance between big tick marks on the angle
-picker. The majorTick is in units from your displayMin-displayMax. The ticks
-start at your "min" rounded up to a multiple of your "majorTick". The
-ticks end at you "max" rounded down to a multiple of your "majorTick".
+<li><code>majorTick</code> to specify the distance between big tick marks on the angle
+picker. The <code>majorTick</code> is in units from your <code>displayMin</code>-<code>displayMax</code>. The ticks
+start at your <code>displayMin</code> rounded up to a multiple of your <code>majorTick</code>. The
+ticks end at you <code>displayMax</code> rounded down to a multiple of your <code>majorTick</code>.
 Defaults to 45.</li>
-<li>"symbol" to specify the unit symbol to append to your number. Defaults to °.
+<li><code>symbol</code> to specify the unit symbol to append to your number. Defaults to °.
 If this is used to specify "radians" or similar,
 <code>Blockly.Msg['ARIA_LABEL_FIELD_ANGLE']</code> should be overridden accordingly to
 ensure that the screenreader description remains consistent.</li>

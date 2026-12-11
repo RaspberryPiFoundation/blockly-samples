@@ -6,6 +6,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:400,300,300italic,400italic,500,500italic,700,700italic" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
   <link rel="stylesheet" href="https://blocklycodelabs.dev/styles/main.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/github-markdown-css@5.8.1/github-markdown-light.min.css"/>
   <link rel="stylesheet" href="/blockly-samples/css/custom.css"/>
   <!-- END INJECTED HEADER -->
     <title>@blockly/field-colour-hsv-sliders Demo</title>
@@ -24,9 +25,9 @@
       <div class="title">@blockly/field-colour-hsv-sliders Demo</div>
       <div class="subtitle">A Blockly colour field using HSV sliders.</div>
     </div>
-    13.2.0
+    13.5.1
 
-    <a href="https://github.com/raspberrypifoundation/blockly-samples/blob/main/plugins/field-colour-hsv-sliders" class="button" target="_blank">View code</a>
+    <a href="https://github.com/raspberrypifoundation/blockly/tree/main/packages/plugins/field-colour-hsv-sliders" class="button" target="_blank">View code</a>
     <a href="https://www.npmjs.com/package/@blockly/field-colour-hsv-sliders" class="button" target="_blank">View on npm</a>
   </nav>
   <!-- END NAV BAR -->
@@ -49,8 +50,9 @@
   <!-- END PAGE TABS -->
       
     <article class="article-container site-width">
-      <div class="article">
-      <h1 id="blocklyfield-colour-hsv-sliders-built-on-blocklyhttpstinyurlcombuilt-on-blocklyhttpsgithubcomgoogleblockly">@blockly/field-colour-hsv-sliders <a href="https://github.com/google/blockly"><img src="https://tinyurl.com/built-on-blockly" alt="Built on Blockly" /></a></h1>
+      <div class="article markdown-body">
+      <h1 id="blocklyfield-colour-hsv-sliders">@blockly/field-colour-hsv-sliders</h1>
+<h2 id="img-srchttpsgithubcomraspberrypifoundationblocklyrawmainpackagesdocsstaticimageslogosbuilt-with-blockly-badge-whitesvg-altbuilt-with-blockly-width119httpsgithubcomraspberrypifoundationblockly"><a href="https://github.com/RaspberryPiFoundation/blockly"><img src="https://github.com/RaspberryPiFoundation/blockly/raw/main/packages/docs/static/images/logos/built-with-blockly-badge-white.svg" alt="Built with Blockly" width="119"></a></h2>
 <p>A <a href="https://www.npmjs.com/package/blockly">Blockly</a> colour field using HSV sliders for editing.</p>
 <p><img src="readme-media/hsv_sliders_screenshot.png" alt="A Blockly workspace showing the HSV sliders." /></p>
 <h2 id="installation">Installation</h2>
@@ -60,7 +62,7 @@
 <pre><code>npm install @blockly/field-colour-hsv-sliders --save</code></pre>
 <h2 id="usage">Usage</h2>
 <p>This plugin adds a field type <code>FieldColourHsvSliders</code> that is registered to the name <code>'field_colour_hsv_sliders'</code>. This field is an extension of the <code>Blockly.FieldColour</code> field and outputs values in the same hexadecimal string format <code>'#rrggbb'</code> even though the UI represents the colour in the HSV colour space. See the <a href="https://www.npmjs.com/package/@blockly/field-colour#creation">Blockly.FieldColour documentation</a> on what parameters and configurations this field supports, although unlike <code>Blockly.FieldColour</code>, this field does not use colour swatches and thus ignores options related to the swatches such as <code>'colourOptions'</code>.</p>
-<p>The UI also provides an eye dropper button that can be used to take a colour from anywhere on the screen <a href="https://caniuse.com/?search=eyedropper">on supported platforms</a>. Chrome, Edge, and Opera support the eye dropper feature, except <a href="https://bugs.chromium.org/p/chromium/issues/detail?id=1348921">on Chromebooks</a> and on mobile devices. There is also <a href="https://bugs.chromium.org/p/chromium/issues/detail?id=1227633">a known bug in Chrome on some versions of Linux</a> where the eye dropper may be visible but does not work correctly.</p>
+<p>The UI also provides an eye dropper button that can be used to take a colour from anywhere on the screen <a href="https://caniuse.com/?search=eyedropper">on supported platforms</a>. Chrome, Edge, and Opera support the eye dropper feature, except <a href="https://bugs.chromium.org/p/chromium/issues/detail?id=1348921">on Chromebooks</a> and on mobile devices.</p>
 <p>To use it, you'll need to add this field to a block type definition, and add that block to your toolbox. See below for an example of defining a block type that uses this field.</p>
 <h3 id="json">JSON</h3>
 <pre><code class="js language-js">import * as Blockly from 'blockly';
