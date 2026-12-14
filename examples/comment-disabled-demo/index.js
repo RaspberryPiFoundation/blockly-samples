@@ -112,7 +112,7 @@ function init() {
 
 function setDisabledWarningText(block) {
   if(block.outputConnection && block.getParent()) {
-    block.setWarningText('Disabled value blocks connected to parent blocks will not generate code.');
+    block.setWarningText('To prevent invalid code, this block will not generate a comment.');
   }
   else block.setWarningText(null);
 }
