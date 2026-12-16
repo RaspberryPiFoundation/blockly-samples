@@ -4,10 +4,10 @@
     "allowSyntheticDefaultImports": true,
     "strict": false,
     "noImplicitAny": true,
-    "module": "es6",
+    "module": "es2020",
     "target": "ES6",
     "allowJs": true,
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "ignoreDeprecations": "6.0"
   }
 }
