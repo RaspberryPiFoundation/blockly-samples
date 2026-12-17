@@ -32,25 +32,6 @@ if (!process.argv[2]) {
 }
 const coreRoot = path.resolve(process.argv[2]);
 
-// Check that the path really is the Blockly monorepo before changing anything.
-const corePackageJson = path.join(
-  coreRoot,
-  'packages',
-  'blockly',
-  'package.json',
-);
-if (
-  !fs.existsSync(corePackageJson) ||
-  JSON.parse(fs.readFileSync(corePackageJson, 'utf8')).name !== 'blockly' ||
-  !fs.existsSync(path.join(coreRoot, 'packages', 'plugins'))
-) {
-  console.error(
-    `${coreRoot} does not look like a checkout of the Blockly monorepo ` +
-      '(expected packages/blockly and packages/plugins).',
-  );
-  process.exit(1);
-}
-
 /**
  * Map each package name in the monorepo to the directory to link to.
  * Blockly is published from packages/blockly/dist, so link to that (it has
