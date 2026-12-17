@@ -1,0 +1,51 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Blockly Demo: Disabled Block Comments</title>
+    <script src="../lib/blockly/blockly_compressed.js"></script>
+    <script src="../lib/blockly/javascript_compressed.js"></script>
+    <script src="../lib/blockly/blocks_compressed.js"></script>
+    <script src="../lib/blockly/msg/en.js"></script>
+    <script src="./index.js"></script>
+    <style>
+      body {
+        background-color: #fff;
+        font-family: sans-serif;
+      }
+      h1 {
+        font-weight: normal;
+        font-size: 140%;
+      }
+      .demo {
+        padding: 1rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="demo">
+      <p>
+        This is a demo of generating commented out code for disabled blocks.
+        Open the context menu to enable or disable a block. Note that certain
+        blocks will not generate commented code if doing so would result in
+        invalid code.
+      </p>
+      <table>
+        <tr>
+          <td>
+            <div
+              id="output"
+              style="
+                width: 250px;
+                min-height: 400px;
+                background-color: #ffffff;
+              "></div>
+          </td>
+          <td>
+            <div id="blocklyDiv" style="height: 500px; width: 800px"></div>
+          </td>
+        </tr>
+      </table>
+    </div>
+  </body>
+</html>
