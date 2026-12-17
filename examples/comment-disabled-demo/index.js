@@ -39,10 +39,9 @@ class CommentCodeGenerator extends javascript.JavascriptGenerator {
    */
   blockToCode(block, thisOnly) {
     if (block && !block.isEnabled()) {
-
-      // Value blocks that are connected to a parent should not be commented out 
+      // Value blocks that are connected to a parent should not be commented out
       // so as to not generate invalid code
-      if(block.outputConnection && block.getParent()) {
+      if (block.outputConnection && block.getParent()) {
         console.log('here');
         return super.blockToCode(block, thisOnly);
       }
@@ -110,11 +109,18 @@ function init() {
   });
 }
 
+/**
+ * Adds a warning to disabled blocks that fall back to default Blockly behavior
+ * rather than generating commented code. For these blocks, the generating the
+ * commented code would result in invalid syntax.
+ * @param {!Blockly.Block} block The block to set the warning text on.
+ */
 function setDisabledWarningText(block) {
-  if(block.outputConnection && block.getParent()) {
-    block.setWarningText('To prevent invalid code, this block will not generate a comment.');
-  }
-  else block.setWarningText(null);
+  if (block.outputConnection && block.getParent()) {
+    block.setWarningText(
+      'To prevent invalid code, this block will not generate a comment.',
+    );
+  } else block.setWarningText(null);
 }
 
 /** Create and register a context menu item for disabling blocks. */
