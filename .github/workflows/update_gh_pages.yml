@@ -62,13 +62,25 @@ jobs:
           npx lerna run build --scope '@blockly/*' && \
           npx lerna run predeploy --scope '@blockly/*'
 
+      - name: Use core branch builds in Samples
+        # Replace the npm-installed blockly and @blockly/* packages with links
+        # to the packages just built from core_branch, so the deployed
+        # examples use them instead of the versions in package-lock.json.
+        working-directory: blockly-samples
+        run: |
+          node scripts/link-core-packages.js ../blockly
+
       - name: Deploy to GH Pages
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         # deploys to the current repo,
         # so you can use this workflow from a fork to update your personal gh-pages
         working-directory: blockly-samples
+        # Same as `npm run deploy:prepare`, minus its `npm install`, which
+        # would undo the links made in the previous step.
         run: |
-          npm run deploy:prepare
+          npm run prepare-examples
+          npm run predeploy --if-present --workspace=examples
+          npx gulp predeploy
           git remote set-url origin https://git:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git
           npx gh-pages -d gh-pages -t -u "github-actions-bot <support+actions@github.com>"
