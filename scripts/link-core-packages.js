@@ -90,11 +90,5 @@ for (const nodeModules of getNodeModulesDirs()) {
   }
 }
 
-if (!fs.existsSync(path.join(coreRoot, 'packages', 'blockly', 'dist'))) {
-  console.warn(
-    `Warning: ${coreRoot}/packages/blockly/dist does not exist. ` +
-      'Build the Blockly monorepo before deploying.',
-  );
-}
 console.log(`Linked ${linked.length} packages to ${coreRoot}:`);
 for (const l of linked) console.log(`  ${l}`);
