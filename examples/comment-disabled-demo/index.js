@@ -42,7 +42,6 @@ class CommentCodeGenerator extends javascript.JavascriptGenerator {
       // Value blocks that are connected to a parent should not be commented out
       // so as to not generate invalid code
       if (block.outputConnection && block.getParent()) {
-        console.log('here');
         return super.blockToCode(block, thisOnly);
       }
 
@@ -85,12 +84,11 @@ function init() {
 
   // Set up output div and registers context menu items
   const outputDiv = document.getElementById('output');
-  registerDisableItem();
-  registerEnableItem();
 
   const ws = Blockly.inject('blocklyDiv', {
     toolbox: toolboxDef,
     media: '../lib/blockly/media/',
+    disable: true,
   });
 
   // Add generated code to the output div on change
@@ -120,49 +118,9 @@ function setDisabledWarningText(block) {
     block.setWarningText(
       'To prevent invalid code, this block will not generate a comment.',
     );
-  } else block.setWarningText(null);
-}
-
-/** Create and register a context menu item for disabling blocks. */
-function registerDisableItem() {
-  const disableItem = {
-    displayText: 'Disable Block',
-    preconditionFn: function (scope) {
-      if (
-        scope.focusedNode instanceof Blockly.BlockSvg &&
-        scope.focusedNode.isEnabled()
-      ) {
-        return 'enabled';
-      } else return 'hidden';
-    },
-    callback: function (scope) {
-      scope.focusedNode.setDisabledReason(true, 'DISABLED_BY_USER');
-    },
-    id: 'disable_block',
-    weight: 100,
-  };
-  Blockly.ContextMenuRegistry.registry.register(disableItem);
-}
-
-/** Create and register a context menu item for enabling blocks. */
-function registerEnableItem() {
-  const enableItem = {
-    displayText: 'Enable Block',
-    preconditionFn: function (scope) {
-      if (
-        scope.focusedNode instanceof Blockly.BlockSvg &&
-        !scope.focusedNode.isEnabled()
-      ) {
-        return 'enabled';
-      } else return 'hidden';
-    },
-    callback: function (scope) {
-      scope.focusedNode.setDisabledReason(false, 'DISABLED_BY_USER');
-    },
-    id: 'enable_block',
-    weight: 100,
-  };
-  Blockly.ContextMenuRegistry.registry.register(enableItem);
+  } else {
+    block.setWarningText(null);
+  }
 }
 
 document.addEventListener('DOMContentLoaded', init);
