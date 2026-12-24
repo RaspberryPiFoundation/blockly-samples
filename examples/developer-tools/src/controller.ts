@@ -14,6 +14,17 @@ import {CodeHeaderGenerator} from './output-generators/code_header_generator';
 import {Menu} from '@material/web/menu/menu';
 import {GeneratorStubGenerator} from './output-generators/generator_stub_generator';
 import {convertBaseBlock} from './backwards_compatibility';
+import {getToolbox} from './toolbox';
+import {
+  CUSTOM_THEME_ID,
+  getCustomThemeDefinition,
+  getSelectedTheme,
+  getSelectedThemeId,
+  hasCustomTheme,
+  importCustomTheme,
+  onThemeChange,
+  selectTheme,
+} from './theme_selection';
 
 const IMPORT_BLOCK_FACTORY_ID = 'Import from block factory...';
 
@@ -104,8 +115,91 @@ export class Controller {
       this.viewModel.fileDropZone.classList.remove('isDragging');
     });
 
+    this.viewModel.themeSelect.addEventListener('change', () => {
+      this.handleThemeSelect();
+    });
+
+    this.viewModel.themeUploadInput.addEventListener('change', () => {
+      this.handleThemeUpload();
+    });
+
+    onThemeChange(() => {
+      this.applySelectedTheme();
+    });
+
     // Load previously-saved settings once on page load
     this.loadBlockFactorySettings();
+  }
+
+  /** Handles a change of the theme dropdown. */
+  private handleThemeSelect() {
+    const id = this.viewModel.getSelectedThemeId();
+    if (!selectTheme(id)) {
+      // The custom theme can't be selected until one is imported.
+      this.viewModel.setSelectedThemeId(getSelectedThemeId());
+      return;
+    }
+    this.saveBlockFactorySettings();
+  }
+
+  /** Handles importing a custom theme JSON file. */
+  private handleThemeUpload() {
+    const file = this.viewModel.themeUploadInput.files?.[0];
+    if (!file) return;
+    file
+      .text()
+      .then((contents) => {
+        importCustomTheme(contents);
+        storage.saveCustomTheme(contents);
+        this.viewModel.toggleThemeUploadWarning(false);
+        this.saveBlockFactorySettings();
+      })
+      .catch((e) => {
+        console.error(e);
+        this.viewModel.toggleThemeUploadWarning(true);
+      })
+      .then(() => {
+        // Allow importing the same file again.
+        this.viewModel.themeUploadInput.value = '';
+      });
+  }
+
+  /**
+   * Applies the selected theme to the preview, updates the toolbox colour
+   * blocks to match the theme, and regenerates the output.
+   */
+  private applySelectedTheme() {
+    const theme = getSelectedTheme();
+    this.previewWorkspace.setTheme(theme);
+    this.mainWorkspace.updateToolbox(getToolbox());
+    this.refreshThemeColourBlocks(this.mainWorkspace);
+    const flyout = this.mainWorkspace.getFlyout();
+    if (flyout) this.refreshThemeColourBlocks(flyout.getWorkspace());
+
+    const definition = getCustomThemeDefinition();
+    this.viewModel.setCustomThemeOption(
+      hasCustomTheme(),
+      typeof definition?.name === 'string' ? definition.name : undefined,
+    );
+    this.viewModel.setSelectedThemeId(getSelectedThemeId());
+    // The workspace is still empty when settings are loaded on startup.
+    if (this.mainWorkspace.getBlocksByType('factory_base', false).length) {
+      this.updateOutput();
+    }
+  }
+
+  /**
+   * Recolours the theme colour blocks on a workspace to match the selected
+   * theme.
+   *
+   * @param workspace The workspace whose theme colour blocks to update.
+   */
+  private refreshThemeColourBlocks(workspace: Blockly.Workspace) {
+    for (const block of workspace.getBlocksByType('colour_theme', false)) {
+      (
+        block as Blockly.Block & {updateBlockColour: () => void}
+      ).updateBlockColour();
+    }
   }
 
   private saveBlockFactorySettings() {
@@ -113,17 +207,35 @@ export class Controller {
       blockDefinitionFormat: this.viewModel.getBlockDefinitionFormat(),
       codeGeneratorLanguage: this.viewModel.getCodeGeneratorLanguage(),
       codeHeaderStyle: this.viewModel.getCodeHeaderStyle(),
+      theme: getSelectedThemeId(),
     };
     storage.saveBlockFactorySettings(settings);
   }
 
   private loadBlockFactorySettings() {
     const settings = storage.loadBlockFactorySettings();
+    const customThemeJson = storage.loadCustomTheme();
+    if (customThemeJson) {
+      try {
+        importCustomTheme(customThemeJson);
+      } catch (e) {
+        console.error(e);
+      }
+    }
     if (settings) {
       this.viewModel.setBlockDefinitionFormat(settings.blockDefinitionFormat);
       this.viewModel.setCodeGeneratorLanguage(settings.codeGeneratorLanguage);
       this.viewModel.setCodeHeaderStyle(settings.codeHeaderStyle);
+      if (settings.theme && settings.theme !== CUSTOM_THEME_ID) {
+        selectTheme(settings.theme);
+      }
     }
+    if (!settings || settings.theme !== CUSTOM_THEME_ID || !hasCustomTheme()) {
+      // Importing a custom theme selects it, so go back to the saved theme
+      // unless the custom theme was the saved one.
+      if (getSelectedThemeId() === CUSTOM_THEME_ID) selectTheme('classic');
+    }
+    this.applySelectedTheme();
   }
 
   /** Shows the JavaScript definition of the block factory block. */

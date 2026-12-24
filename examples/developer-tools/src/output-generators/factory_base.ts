@@ -129,9 +129,15 @@ jsonDefinitionGenerator.forBlock['factory_base'] = function (
   setConnectionChecks('TOPCHECK', 'previousStatement');
   setConnectionChecks('BOTTOMCHECK', 'nextStatement');
 
+  const colourBlock = block.getInputTargetBlock('COLOUR');
   const colour = generator.valueToCode(block, 'COLOUR', JsonOrder.ATOMIC);
   if (colour !== '') {
-    code.colour = JSON.parse(colour);
+    if (colourBlock?.type === 'colour_theme') {
+      // Use the theme style name instead of a hard-coded colour.
+      code.style = JSON.parse(colour);
+    } else {
+      code.colour = JSON.parse(colour);
+    }
   }
 
   const inputsAlign = block.getFieldValue('INLINE');
@@ -201,8 +207,16 @@ javascriptDefinitionGenerator.forBlock['factory_base'] = function (
     generator.valueToCode(block, 'HELPURL', JsOrder.ATOMIC) || "''"
   });`;
 
+  const colourBlock = block.getInputTargetBlock('COLOUR');
   const colourValue = generator.valueToCode(block, 'COLOUR', JsOrder.ATOMIC);
-  const colour = colourValue !== '' ? `this.setColour(${colourValue});` : '';
+  let colour = '';
+  if (colourValue !== '') {
+    // Use the theme style name instead of a hard-coded colour.
+    colour =
+      colourBlock?.type === 'colour_theme'
+        ? `this.setStyle(${colourValue});`
+        : `this.setColour(${colourValue});`;
+  }
 
   // Filter out empty code string pieces, join them all with newlines, and indent them twice.
   // Inputs code is already indented once automatically by the generator

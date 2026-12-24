@@ -80,3 +80,31 @@ javascriptDefinitionGenerator.forBlock['colour_hsv_sliders'] = function (
 ): [string, number] {
   return ['"' + this.getFieldValue('COLOUR').toString() + '"', JsOrder.ATOMIC];
 };
+
+/**
+ * JSON definition for the "colour_theme" block.
+ *
+ * @param block
+ * @param generator
+ * @returns The name of the selected theme style, as a JSON string.
+ */
+jsonDefinitionGenerator.forBlock['colour_theme'] = function (
+  block: Blockly.Block,
+  generator: JsonDefinitionGenerator,
+): [string, number] {
+  return [JSON.stringify(this.getFieldValue('STYLE')), JsonOrder.ATOMIC];
+};
+
+/**
+ * JavaScript definition for the "colour_theme" block.
+ *
+ * @param block
+ * @param generator
+ * @returns The name of the selected theme style, as a string literal.
+ */
+javascriptDefinitionGenerator.forBlock['colour_theme'] = function (
+  block: Blockly.Block,
+  generator: JavascriptDefinitionGenerator,
+): [string, number] {
+  return [JSON.stringify(this.getFieldValue('STYLE')), JsOrder.ATOMIC];
+};

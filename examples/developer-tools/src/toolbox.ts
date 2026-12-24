@@ -4,7 +4,9 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-export const toolbox = {
+import {getThemeStyleNames} from './theme_selection';
+
+const toolbox = {
   kind: 'categoryToolbox',
   contents: [
     {
@@ -208,3 +210,28 @@ export const toolbox = {
     },
   ],
 };
+
+/**
+ * Builds the toolbox, with one theme colour block for each block style in the
+ * selected theme, followed by the existing colour pickers.
+ *
+ * @returns The toolbox definition.
+ */
+export function getToolbox() {
+  const themeColourBlocks = getThemeStyleNames().map((styleName) => ({
+    kind: 'block',
+    type: 'colour_theme',
+    fields: {STYLE: styleName},
+  }));
+  return {
+    ...toolbox,
+    contents: toolbox.contents.map((category) =>
+      category.name === 'Colour'
+        ? {
+            ...category,
+            contents: [...themeColourBlocks, ...category.contents],
+          }
+        : category,
+    ),
+  };
+}

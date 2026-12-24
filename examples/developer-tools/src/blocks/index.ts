@@ -32,7 +32,7 @@ import {
   fieldVariable,
   fieldColourSlider,
 } from './fields';
-import {colourHsv, colourHue} from './colour';
+import {colourHsv, colourHue, colourTheme} from './colour';
 
 // import for side effects for now
 import '../output-generators/factory_base';
@@ -82,6 +82,7 @@ export const registerAllBlocks = function () {
     connection_check: connectionCheck,
     colour_hue: colourHue,
     colour_hsv_sliders: colourHsv,
+    colour_theme: colourTheme,
   });
 };
 /* eslint-enable @typescript-eslint/naming-convention */
