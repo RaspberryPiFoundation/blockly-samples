@@ -130,6 +130,35 @@
                 <label for="import-script">Script tags</label>
               </div>
               <div>
+                <label for="theme-select">Theme:</label>
+                <select name="theme-select" id="theme-select">
+                  <option value="classic">Classic</option>
+                  <option value="modern">Modern</option>
+                  <option value="dark">Dark</option>
+                  <option value="highcontrast">High contrast</option>
+                  <option value="deuteranopia">Deuteranopia</option>
+                  <option value="tritanopia">Tritanopia</option>
+                  <option value="custom" id="custom-theme-option" disabled>
+                    Custom (import a file)
+                  </option>
+                </select>
+                <label for="theme-upload" class="theme-upload-label">
+                  Import theme
+                </label>
+                <input
+                  type="file"
+                  id="theme-upload"
+                  class="visually-hidden"
+                  accept=".json,application/json" />
+                <span
+                  id="theme-upload-warning"
+                  class="warning-message hidden"
+                  role="alert">
+                  Could not load that theme. Make sure it's a Blockly theme JSON
+                  file.
+                </span>
+              </div>
+              <div>
                 <label for="code-generator-language"
                   >Code generator language:</label
                 >

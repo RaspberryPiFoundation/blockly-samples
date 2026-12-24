@@ -10,7 +10,7 @@ import {jsonDefinitionGenerator} from './output-generators/json_definition_gener
 import {javascriptDefinitionGenerator} from './output-generators/javascript_definition_generator';
 import {registerAllBlocks} from './blocks';
 import {saveOnChange, loadBlock} from './serialization';
-import {toolbox} from './toolbox';
+import {getToolbox} from './toolbox';
 import {theme} from './theme';
 import 'blockly/blocks';
 import './index.css';
@@ -35,7 +35,10 @@ registerAllBlocks();
 const model = new ViewModel();
 
 const previewWorkspace = Blockly.inject(model.previewDiv, {});
-const mainWorkspace = Blockly.inject(model.mainWorkspaceDiv, {theme, toolbox});
+const mainWorkspace = Blockly.inject(model.mainWorkspaceDiv, {
+  theme,
+  toolbox: getToolbox(),
+});
 
 const controller = new Controller(
   mainWorkspace,

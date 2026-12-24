@@ -10,8 +10,10 @@ const allBlocksKey = 'blockFactoryAllBlocks';
 const allBlocks: Set<string> = new Set(
   JSON.parse(window.localStorage?.getItem(allBlocksKey)) || [],
 );
+const customThemeKey = 'blockFactoryCustomTheme';
 const prohibitedBlockNames = new Set([
   settingsKey,
+  customThemeKey,
   lastEditedBlockKey,
   allBlocksKey,
   'blockly_block_factory_preview_block',
@@ -151,6 +153,21 @@ export interface BlockFactorySettings {
   blockDefinitionFormat: string;
   codeHeaderStyle: string;
   codeGeneratorLanguage: string;
+  theme?: string;
+}
+
+/**
+ * Saves the imported custom theme JSON in local storage.
+ *
+ * @param themeJson Stringified JSON of the custom theme definition.
+ */
+export function saveCustomTheme(themeJson: string) {
+  localStorage.setItem(customThemeKey, themeJson);
+}
+
+/** Returns the imported custom theme JSON from local storage, or null. */
+export function loadCustomTheme(): string | null {
+  return localStorage.getItem(customThemeKey);
 }
 
 /**

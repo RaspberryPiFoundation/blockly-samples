@@ -29,6 +29,16 @@ export class ViewModel {
   loadButton = document.getElementById('load-btn');
   loadMenu = document.getElementById('load-menu');
 
+  // Theme selector components
+  themeSelect = document.getElementById('theme-select') as HTMLSelectElement;
+  customThemeOption = document.getElementById(
+    'custom-theme-option',
+  ) as HTMLOptionElement;
+  themeUploadInput = document.getElementById(
+    'theme-upload',
+  ) as HTMLInputElement;
+  themeUploadWarning = document.getElementById('theme-upload-warning');
+
   // File upload dialog components
   fileModal = document.getElementById('file-upload-modal');
   fileModalCloseButton = document.getElementById('file-upload-close');
@@ -113,6 +123,41 @@ export class ViewModel {
     style === 'import'
       ? (importButton.checked = true)
       : (scriptButton.checked = true);
+  }
+
+  /** Returns the id of the theme selected in the theme dropdown. */
+  getSelectedThemeId(): string {
+    return this.themeSelect.value;
+  }
+
+  /**
+   * Sets the theme dropdown to the given theme.
+   *
+   * @param id The id of the theme to select.
+   */
+  setSelectedThemeId(id: string) {
+    this.themeSelect.value = id;
+  }
+
+  /**
+   * Enables or disables the custom theme option in the theme dropdown.
+   *
+   * @param enabled True to enable the option, false to disable it.
+   * @param name Optional name of the imported custom theme to show.
+   */
+  setCustomThemeOption(enabled: boolean, name?: string) {
+    this.customThemeOption.disabled = !enabled;
+    this.customThemeOption.textContent =
+      enabled && name ? 'Custom: ' + name : 'Custom (import a file)';
+  }
+
+  /**
+   * Shows or hides the warning that the imported theme could not be loaded.
+   *
+   * @param show true to show, false to hide.
+   */
+  toggleThemeUploadWarning(show: boolean) {
+    this.themeUploadWarning.classList.toggle('hidden', !show);
   }
 
   /**

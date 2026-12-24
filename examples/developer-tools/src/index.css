@@ -192,3 +192,9 @@ md-menu {
     max-height: 300px;
   }
 }
+
+.theme-upload-label {
+  cursor: pointer;
+  text-decoration: underline;
+  margin-left: 8px;
+}
